@@ -69,8 +69,7 @@ End
 ----------------------------------------
 GUROBI
 Minimize
-  Y[0] + Y[1] + Y[2] + 0 max_1 + 0 max_2 + 0 max_3 + 0 max_4 + 0 max_5
-   + 0 max_6
+  Y[0] + Y[1] + Y[2]
 Subject To
  59[0,0,0]: X[0,0,0] = 0
  59[0,0,1]: X[0,0,1] = 1
@@ -84,9 +83,9 @@ Subject To
  59[1,1,1]: X[1,1,1] = 9
  59[1,2,0]: X[1,2,0] = 10
  59[1,2,1]: X[1,2,1] = 11
- 64[0]: - Y[0] + max_7 <= 0
- 64[1]: - Y[1] + max_8 <= 0
- 64[2]: - Y[2] + max_9 <= 0
+ 64[0]: - Y[0] + max_1 <= 0
+ 64[1]: - Y[1] + max_2 <= 0
+ 64[2]: - Y[2] + max_3 <= 0
 Bounds
  Y[0] free
  Y[1] free
@@ -106,20 +105,8 @@ Bounds
  max_1 free
  max_2 free
  max_3 free
- max_4 free
- max_5 free
- max_6 free
- max_7 free
- max_8 free
- max_9 free
 General Constraints
- GC0: max_1 = MAX ( X[0,0,0] , X[0,0,1] )
- GC1: max_2 = MAX ( X[0,1,0] , X[0,1,1] )
- GC2: max_3 = MAX ( X[0,2,0] , X[0,2,1] )
- GC3: max_4 = MAX ( X[1,0,0] , X[1,0,1] )
- GC4: max_5 = MAX ( X[1,1,0] , X[1,1,1] )
- GC5: max_6 = MAX ( X[1,2,0] , X[1,2,1] )
- GC6: max_7 = MAX ( max_1 , max_4 )
- GC7: max_8 = MAX ( max_2 , max_5 )
- GC8: max_9 = MAX ( max_3 , max_6 )
+ GC0: max_1 = MAX ( X[0,0,0] , X[0,0,1] , X[1,0,0] , X[1,0,1] )
+ GC1: max_2 = MAX ( X[0,1,0] , X[0,1,1] , X[1,1,0] , X[1,1,1] )
+ GC2: max_3 = MAX ( X[0,2,0] , X[0,2,1] , X[1,2,0] , X[1,2,1] )
 End

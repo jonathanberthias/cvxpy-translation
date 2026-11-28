@@ -93,7 +93,7 @@ def skipif(
         @wraps(iter_fn)
         def inner() -> Generator[ProblemTestCase]:
             # A group-wide condition must be checked before constructing problems.
-            if isinstance(condition, bool) and condition:
+            if condition is True:
                 return
             for case in iter_fn():
                 if callable(condition) and condition(case):

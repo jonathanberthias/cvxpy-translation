@@ -437,7 +437,7 @@ class Translater:
     def _min_max(
         self,
         node: cp.min | cp.max,
-        gp_fn: Callable[[list[gp.Var]], Any],
+        gp_fn: Callable[[list[gp.Var]], gp.GenExpr],
         np_fn: Callable[..., Any],
         name: str,
     ) -> Any:
@@ -471,18 +471,16 @@ class Translater:
             return result
 
         values = np.asarray(var.tolist(), dtype=object)
-        if node.axis is None:
-            values = values.reshape(-1)
-            axes = (0,)
-        elif isinstance(node.axis, (int, np.integer)):
-            axes = (node.axis,)
-        else:
-            axes = node.axis
-        for axis in sorted(axes, reverse=True):
-            values = np.apply_along_axis(reduce_slice, axis, values)
+        if node.axis is not None:
+            axes = (
+                (node.axis,) if isinstance(node.axis, (int, np.integer)) else node.axis
+            )
+            values = np.moveaxis(values, axes, range(-len(axes), 0))
 
-        values = values.reshape(node.shape)
-        return gp.MVar.fromlist(values.tolist()) if node.shape else values.item()
+        # Flatten the reduced axes into one slice per output element.
+        slices = values.reshape((*node.shape, -1))
+        reduced = np.apply_along_axis(reduce_slice, -1, slices)
+        return gp.MVar.fromlist(reduced.tolist()) if node.shape else reduced.item()
 
     def visit_max(self, node: cp.max) -> Any:
         return self._min_max(node, gp_fn=gp.max_, np_fn=np.max, name="max")
