@@ -1,0 +1,24 @@
+CVXPY
+Minimize
+  max(exp(x), 0, False)[0]
+Subject To
+ 7: 1.0 <= x
+Bounds
+ x free
+End
+----------------------------------------
+AFTER COMPILATION
+The solver GUROBI cannot solve this problem.
+----------------------------------------
+GUROBI
+Minimize
+ 
+Subject To
+ 7[0,0]: x[0,0] >= 1
+Bounds
+ x[0,0] free
+Nonlinear Objective
+\ +() + exp(x[0,0])
+( PLUS , -1 , -1 ) ( PLUS , -1 , 0 ) ( EXP , -1 , 0 ) 
+  ( VARIABLE , x[0,0] , 2 )
+End
