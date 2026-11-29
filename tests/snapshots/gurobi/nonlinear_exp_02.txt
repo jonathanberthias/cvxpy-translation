@@ -14,12 +14,9 @@ GUROBI
 Maximize
   x
 Subject To
- 16: exp_1 <= 1
 Bounds
  x free
- exp_1 free
 Nonlinear Constraints
-\ NLC0: exp_1 - exp(x) = 0
- NLC0: ( MINUS , -1 , -1 ) ( VARIABLE , exp_1 , 0 ) ( EXP , -1 , 0 ) 
-  ( VARIABLE , x , 2 ) = 0
+\ 16: exp(x) <= 1
+ 16: ( EXP , -1 , -1 ) ( VARIABLE , x , 0 ) <= 1
 End

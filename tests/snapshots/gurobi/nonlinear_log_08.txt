@@ -14,18 +14,12 @@ GUROBI
 Minimize
   x[0] + x[1]
 Subject To
- 21[0]: log_1[0] >= 1
- 21[1]: log_1[1] >= 1
 Bounds
  x[0] free
  x[1] free
- log_1[0] free
- log_1[1] free
 Nonlinear Constraints
-\ NLC0: log_1[0] - log(x[0]) = 0
- NLC0: ( MINUS , -1 , -1 ) ( VARIABLE , log_1[0] , 0 ) ( LOG , -1 , 0 ) 
-  ( VARIABLE , x[0] , 2 ) = 0
-\ NLC1: log_1[1] - log(x[1]) = 0
- NLC1: ( MINUS , -1 , -1 ) ( VARIABLE , log_1[1] , 0 ) ( LOG , -1 , 0 ) 
-  ( VARIABLE , x[1] , 2 ) = 0
+\ 21[0]: log(x[0]) >= 1
+ 21[0]: ( LOG , -1 , -1 ) ( VARIABLE , x[0] , 0 ) >= 1
+\ 21[1]: log(x[1]) >= 1
+ 21[1]: ( LOG , -1 , -1 ) ( VARIABLE , x[1] , 0 ) >= 1
 End

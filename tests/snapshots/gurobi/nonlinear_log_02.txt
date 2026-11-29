@@ -14,12 +14,9 @@ GUROBI
 Minimize
   x
 Subject To
- 15: log_1 >= -1
 Bounds
  x free
- log_1 free
 Nonlinear Constraints
-\ NLC0: log_1 - log(x) = 0
- NLC0: ( MINUS , -1 , -1 ) ( VARIABLE , log_1 , 0 ) ( LOG , -1 , 0 ) 
-  ( VARIABLE , x , 2 ) = 0
+\ 15: log(x) >= -1
+ 15: ( LOG , -1 , -1 ) ( VARIABLE , x , 0 ) >= -1
 End

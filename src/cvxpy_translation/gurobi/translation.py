@@ -141,6 +141,9 @@ def _to_matrix_api_object(expr: object) -> Any:
     """Promote scalar arguments for Gurobi's matrix manipulation functions."""
     if isinstance(expr, (gp.Var, gp.LinExpr)):
         return gp.MLinExpr.zeros(()) + expr
+    if GUROBI_MAJOR >= 14 and isinstance(expr, gp.NLExpr):
+        # Gurobi supports this promotion, but its stubs omit the overload.
+        return gp.MLinExpr.zeros(()) + expr  # pyrefly: ignore[unsupported-operation]
     if isinstance(expr, gp.QuadExpr):
         return gp.MQuadExpr.zeros(()) + expr
     if isinstance(expr, (int, float, np.generic)):
@@ -377,16 +380,27 @@ class Translater:
         right = self.visit(right)
         return left == right
 
-    def visit_exp(self, node: cp.exp) -> AnyVar:
+    def _translate_exp_log(
+        self, node: cp.exp | cp.log | cp.log1p
+    ) -> AnyVar | gp.NLExpr | gp.MNLExpr:
         if GUROBI_MAJOR < 12:
             raise InvalidNonlinearAtomError(node)
         from gurobipy import nlfunc
 
-        (arg,) = node.args
-        expr = self.visit(arg)
+        arg = self.visit(node.args[0])
+        if isinstance(node, cp.exp):
+            expr = nlfunc.exp(arg)
+        else:
+            expr = nlfunc.log(arg + 1 if isinstance(node, cp.log1p) else arg)
+        if GUROBI_MAJOR >= 14:
+            return expr
         return self.make_auxilliary_variable_for(
-            nlfunc.exp(expr), "exp", desired_shape=_shape(expr)
+            expr, type(node).__name__, desired_shape=_shape(arg)
         )
+
+    visit_exp = _translate_exp_log
+    visit_log = _translate_exp_log
+    visit_log1p = _translate_exp_log
 
     def _stack(self, node: Hstack | Vstack, gp_fn: Callable[[list[Any]], Any]) -> Any:
         exprs = [_to_matrix_api_object(self.visit(arg)) for arg in node.args]
@@ -410,28 +424,6 @@ class Translater:
             upper >= lower
             if _should_reverse_inequality(lower, upper)
             else lower <= upper
-        )
-
-    def visit_log(self, node: cp.log) -> AnyVar:
-        if GUROBI_MAJOR < 12:
-            raise InvalidNonlinearAtomError(node)
-        from gurobipy import nlfunc
-
-        (arg,) = node.args
-        expr = self.visit(arg)
-        return self.make_auxilliary_variable_for(
-            nlfunc.log(expr), "log", desired_shape=_shape(expr)
-        )
-
-    def visit_log1p(self, node: cp.log1p) -> AnyVar:
-        if GUROBI_MAJOR < 12:
-            raise InvalidNonlinearAtomError(node)
-        from gurobipy import nlfunc
-
-        (arg,) = node.args
-        expr = self.visit(arg)
-        return self.make_auxilliary_variable_for(
-            nlfunc.log(expr + 1), "log1p", desired_shape=_shape(expr)
         )
 
     def _min_max(

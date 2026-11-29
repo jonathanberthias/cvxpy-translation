@@ -12,14 +12,13 @@ The solver GUROBI cannot solve this problem.
 ----------------------------------------
 GUROBI
 Maximize
-  log1p_1
+ 
 Subject To
  10: x <= 2
 Bounds
  x free
- log1p_1 free
-Nonlinear Constraints
-\ NLC0: log1p_1 - log(1 + x) = 0
- NLC0: ( MINUS , -1 , -1 ) ( VARIABLE , log1p_1 , 0 ) ( LOG , -1 , 0 ) 
-  ( PLUS , -1 , 2 ) ( CONSTANT , 1 , 3 ) ( VARIABLE , x , 3 ) = 0
+Nonlinear Objective
+\ log(1 + x)
+( LOG , -1 , -1 ) ( PLUS , -1 , 0 ) ( CONSTANT , 1 , 1 ) 
+  ( VARIABLE , x , 1 )
 End

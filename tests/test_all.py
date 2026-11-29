@@ -163,12 +163,6 @@ def check_backfill_gurobi(case: ProblemTestCase) -> None:
         assert our_sol.primal_vars[key] == pytest.approx(
             cp_sol.primal_vars[key], rel=2e-4, abs=1e-6
         )
-    # Dual values are not available for MIPs
-    # Sometimes, the Gurobi model is a MIP even though the CVXPY problem is not,
-    # notably when using genexprs
-    # Nonlinear constraints in Gurobi 14 also prevent dual extraction.
-    # This is one point where we cannot guarantee that our solution is the same as CVXPY's
-    # if the dual values are important
     if supports_duals(our_model):
         assert set(our_sol.dual_vars) == set(cp_sol.dual_vars)
         for key in our_sol.dual_vars:

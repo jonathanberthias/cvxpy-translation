@@ -11,6 +11,7 @@ import pytest
 
 import cvxpy_translation
 import test_problems
+from cvxpy_translation.gurobi.translation import GUROBI_MAJOR
 from cvxpy_translation.gurobi.translation import Translater as GrbTranslater
 from cvxpy_translation.scip.translation import Translater as ScipTranslater
 
@@ -87,6 +88,18 @@ def test_gurobi_indexed_constant() -> None:
     assert result == 2.0
     translater.model.update()
     assert translater.model.NumVars == 0
+
+
+@pytest.mark.skipif(GUROBI_MAJOR < 12, reason="requires Gurobi 12+")
+def test_gurobi_stacked_nonlinear_atoms() -> None:
+    x = cp.Variable()
+    expr = cp.hstack([cp.exp(x), cp.exp(x + 1)])
+    problem = cp.Problem(cp.Minimize(cp.sum(expr)), [x >= 1])
+
+    value = cvxpy_translation.solve(problem, solver=cp.GUROBI, OutputFlag=0)
+
+    assert value == pytest.approx(np.exp(1) + np.exp(2))
+    assert x.value == pytest.approx(1.0)
 
 
 @pytest.mark.parametrize(
