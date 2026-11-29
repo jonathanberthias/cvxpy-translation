@@ -140,8 +140,11 @@ python-version = "3.9"
 [tool.pyrefly.errors]
 # Translation dispatch and third-party APIs require gradual typing.
 explicit-any = "ignore"
+explicit-any-use = "ignore"
+partially-unknown-type = "ignore"
 unknown-argument-type = "ignore"
 unknown-attribute-access = "ignore"
+unknown-from-error = "ignore"
 unknown-variable-type = "ignore"
 no-any-return = "ignore"
 # Truthiness checks and discarded solver return values are intentional.
