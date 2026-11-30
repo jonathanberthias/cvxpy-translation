@@ -14,12 +14,9 @@ GUROBI
 Minimize
   x[0]
 Subject To
- 16[0]: log_1[0] >= 1
 Bounds
  x[0] free
- log_1[0] free
 Nonlinear Constraints
-\ NLC0: log_1[0] - log(x[0]) = 0
- NLC0: ( MINUS , -1 , -1 ) ( VARIABLE , log_1[0] , 0 ) ( LOG , -1 , 0 ) 
-  ( VARIABLE , x[0] , 2 ) = 0
+\ 16[0]: log(x[0]) >= 1
+ 16[0]: ( LOG , -1 , -1 ) ( VARIABLE , x[0] , 0 ) >= 1
 End

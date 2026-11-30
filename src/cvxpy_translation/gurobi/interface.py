@@ -162,11 +162,12 @@ def supports_duals(model: gp.Model) -> bool:
 
     Individual dual values still depend on convexity and QCPDual settings.
     """
-    # Before Gurobi 14, nonlinear constraints were general constraints,
-    # which made IsMIP true even for continuous models.
-    # From Gurobi 14 onward, check nonlinear constraints separately.
-    has_nonlinear_constraints = GUROBI_MAJOR >= 14 and model.NumNLConstrs > 0
-    return not model.IsMIP and not has_nonlinear_constraints
+    # General constraints can make IsMIP true even for continuous models.
+    if model.IsMIP:
+        return False
+    if GUROBI_MAJOR >= 14:
+        return model.NumNLConstrs == 0 and model.getNLObj() is None
+    return True
 
 
 def extract_variable_value(

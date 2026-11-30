@@ -14,18 +14,12 @@ GUROBI
 Maximize
   x[0] + x[1]
 Subject To
- 22[0]: exp_1[0] <= 1
- 22[1]: exp_1[1] <= 1
 Bounds
  x[0] free
  x[1] free
- exp_1[0] free
- exp_1[1] free
 Nonlinear Constraints
-\ NLC0: exp_1[0] - exp(x[0]) = 0
- NLC0: ( MINUS , -1 , -1 ) ( VARIABLE , exp_1[0] , 0 ) ( EXP , -1 , 0 ) 
-  ( VARIABLE , x[0] , 2 ) = 0
-\ NLC1: exp_1[1] - exp(x[1]) = 0
- NLC1: ( MINUS , -1 , -1 ) ( VARIABLE , exp_1[1] , 0 ) ( EXP , -1 , 0 ) 
-  ( VARIABLE , x[1] , 2 ) = 0
+\ 22[0]: exp(x[0]) <= 1
+ 22[0]: ( EXP , -1 , -1 ) ( VARIABLE , x[0] , 0 ) <= 1
+\ 22[1]: exp(x[1]) <= 1
+ 22[1]: ( EXP , -1 , -1 ) ( VARIABLE , x[1] , 0 ) <= 1
 End

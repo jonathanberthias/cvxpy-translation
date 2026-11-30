@@ -9,6 +9,11 @@
 - Require gurobipy 10.0.0 or newer, matching the matrix API used by the
   translator.
 
+### New features
+
+- Use native expressions for `exp`, `log`, and `log1p` in Gurobi 14 objectives
+  and constraints.
+
 ### Bug fixes
 
 - Honor `axis` and `keepdims` when translating `cp.min` and `cp.max`.

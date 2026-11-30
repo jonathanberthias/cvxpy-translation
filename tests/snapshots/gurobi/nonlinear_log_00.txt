@@ -12,14 +12,12 @@ The solver GUROBI cannot solve this problem.
 ----------------------------------------
 GUROBI
 Maximize
-  log_1
+ 
 Subject To
  5: x <= 2
 Bounds
  x free
- log_1 free
-Nonlinear Constraints
-\ NLC0: log_1 - log(x) = 0
- NLC0: ( MINUS , -1 , -1 ) ( VARIABLE , log_1 , 0 ) ( LOG , -1 , 0 ) 
-  ( VARIABLE , x , 2 ) = 0
+Nonlinear Objective
+\ log(x)
+( LOG , -1 , -1 ) ( VARIABLE , x , 0 )
 End

@@ -902,6 +902,10 @@ def nonlinear_exp() -> Generator[cp.Problem]:
     yield cp.Problem(cp.Minimize(cp.sum(cp.exp(x + t))), [x >= 1])
     yield cp.Problem(cp.Maximize(cp.sum(x)), [cp.exp(x) <= 1])
 
+    reset_id_counter()
+    x = cp.Variable((1, 1), name="x")
+    yield cp.Problem(cp.Minimize(cp.max(cp.exp(x), axis=0)[0]), [x >= 1])
+
 
 @skipif(
     lambda case: case.context.solver == cp.GUROBI and GUROBI_MAJOR < 12,

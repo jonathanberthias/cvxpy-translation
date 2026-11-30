@@ -12,14 +12,12 @@ The solver GUROBI cannot solve this problem.
 ----------------------------------------
 GUROBI
 Minimize
-  exp_1[0]
+ 
 Subject To
  5[0]: x[0] >= 1
 Bounds
  x[0] free
- exp_1[0] free
-Nonlinear Constraints
-\ NLC0: exp_1[0] - exp(x[0]) = 0
- NLC0: ( MINUS , -1 , -1 ) ( VARIABLE , exp_1[0] , 0 ) ( EXP , -1 , 0 ) 
-  ( VARIABLE , x[0] , 2 ) = 0
+Nonlinear Objective
+\ exp(x[0])
+( EXP , -1 , -1 ) ( VARIABLE , x[0] , 0 )
 End

@@ -1,0 +1,22 @@
+CVXPY
+Minimize
+  max(exp(x), 0, False)[0]
+Subject To
+ 7: 1.0 <= x
+Bounds
+ x free
+End
+----------------------------------------
+AFTER COMPILATION
+The solver SCIP cannot solve this problem.
+----------------------------------------
+SCIP
+OBJECTIVE
+  Sense            : minimize
+VARIABLES
+  [continuous] <x_0_0>: obj=0, original bounds=[-inf,+inf]
+  [continuous] <x2>: obj=1, original bounds=[-inf,+inf]
+CONSTRAINTS
+  [nonlinear] <c1>: exp((<x_0_0>))+<x2>*(-1) <= 0;
+  [linear] <7_0_0>: <x_0_0>[C] >= 1;
+END
