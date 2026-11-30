@@ -289,6 +289,7 @@ def quiet_solve(
             generated_model = problem.solution.attr[s.EXTRA_STATS]
 
         elif solver == cp.SCIP:
+            # pyrefly: ignore[protected-access]
             old_opt = SCIP._solve  # ruff: ignore[private-member-access]
             generated_model = None
 
