@@ -57,7 +57,7 @@ test = [
 ]
 latest = [
   { "include-group" = "test" },
-  "cvxpy-base==1.9.3",
+  "cvxpy-base==1.9.4",
   "gurobipy==14.0.0",
   "pyscipopt==6.3.0",
   "numpy==2.5.5",
