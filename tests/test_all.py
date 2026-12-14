@@ -84,7 +84,7 @@ def test_lp(case: ProblemTestCase, snapshot: Snapshot, tmp_path: Path) -> None:
         generated_model = quiet_solve(
             problem, case.context.solver, params=PARAMS[case.context.solver]
         )
-    except Exception as e:  # ruff: ignore[blind-except]
+    except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
         # The solver interfaces in cvxpy can't solve some problems
         error_msg = str(e)
         # The error message can contain the list of unsupported cones but the order is not deterministic
@@ -194,7 +194,7 @@ def check_backfill_scip(case: ProblemTestCase) -> None:
 
     try:
         quiet_solve(problem, case.context.solver, params=params)
-    except Exception:  # ruff: ignore[blind-except]
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception]
         pytest.skip(f"Problem can't be solved through CVXPY with {case.context.solver}")
 
     assert problem.solution is not None
